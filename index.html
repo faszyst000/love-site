@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Наши отношения 💞</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 60px;
+    font-size: 2.5em;
+    color: #ffb6c1;
+    text-shadow: 0 0 15px #ff69b4;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  input, select {
+    padding: 10px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    text-align: center;
+    box-shadow: 0 0 10px #00bfff;
+    background: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  input[type="date"] {
+    color-scheme: dark;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1em;
+    cursor: pointer;
+    background: linear-gradient(90deg, #0077ff, #00ccff);
+    color: white;
+    box-shadow: 0 0 20px #0077ff;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    box-shadow: 0 0 40px #00ffff;
+    transform: scale(1.05);
+  }
+
+  .song-link {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #00ffff;
+    text-decoration: none;
+    transition: 0.3s;
+    text-shadow: 0 0 15px #00ffff;
+  }
+
+  .song-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 25px #00ffff;
+  }
+
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+
+  #result, #days {
+    margin-top: 20px;
+    font-size: 1.3em;
+  }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="container">
+  <h1>💞 Наши отношения 💞</h1>
+
+  <input id="name1" type="text" placeholder="Имя 1">
+  <select id="zodiac1">
+    <option value="">Знак зодиака 1</option>
+    <option>Овен</option><option>Телец</option><option>Близнецы</option>
+    <option>Рак</option><option>Лев</option><option>Дева</option>
+    <option>Весы</option><option>Скорпион</option><option>Стрелец</option>
+    <option>Козерог</option><option>Водолей</option><option>Рыбы</option>
+  </select><br>
+
+  <input id="name2" type="text" placeholder="Имя 2">
+  <select id="zodiac2">
+    <option value="">Знак зодиака 2</option>
+    <option>Овен</option><option>Телец</option><option>Близнецы</option>
+    <option>Рак</option><option>Лев</option><option>Дева</option>
+    <option>Весы</option><option>Скорпион</option><option>Стрелец</option>
+    <option>Козерог</option><option>Водолей</option><option>Рыбы</option>
+  </select><br>
+
+  <input id="startDate" type="date" value="2025-11-04" onchange="updateDays()"><br>
+
+  <div id="days"></div>
+  <button onclick="checkCompatibility()">✨ Проверить совместимость ✨</button>
+  <div id="result"></div>
+
+  <a href="https://muzofan.net/music/russkie-pesni/russkie-2019/44-lkn-amp-ramil-moya-plennica.html"
+     class="song-link" target="_blank">🎵 Песня о нас</a>
+</div>
+
+<script>
+  // === Подсчёт дней отношений ===
+  function updateDays() {
+    const dateInput = document.getElementById("startDate").value;
+    if (!dateInput) return;
+    const startDate = new Date(dateInput);
+    const today = new Date();
+    const diff = today - startDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("days").innerHTML =
+      `Мы вместе уже <b>${days}</b> дней 💖<br><small>с ${startDate.toLocaleDateString()}</small>`;
+  }
+  updateDays();
+
+  // === Совместимость ===
+  function checkCompatibility() {
+    const name1 = document.getElementById("name1").value.trim();
+    const name2 = document.getElementById("name2").value.trim();
+    const z1 = document.getElementById("zodiac1").value;
+    const z2 = document.getElementById("zodiac2").value;
+
+    if (!name1 || !name2 || !z1 || !z2) {
+      document.getElementById("result").innerHTML = "💔 Введите имена и выберите знаки!";
+      return;
+    }
+
+    const percent = Math.floor(70 + Math.random() * 30);
+    document.getElementById("result").innerHTML =
+      `${name1} (${z1}) 💫 + ${name2} (${z2}) = Совместимость ${percent}% 🌟`;
+  }
+
+  // === Звёздные партиклы ===
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 1.5,
+      speed: Math.random() * 0.2 + 0.05,
+      opacity: Math.random()
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+      ctx.fill();
+      star.y += star.speed;
+      if (star.y > canvas.height) {
+        star.y = 0;
+        star.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+</body>
+</html>
